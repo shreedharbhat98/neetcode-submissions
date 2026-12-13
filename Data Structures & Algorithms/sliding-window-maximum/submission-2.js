@@ -1,0 +1,31 @@
+class Solution {
+    /**
+     * @param {number[]} nums
+     * @param {number} k
+     * @return {number[]}
+     */
+    maxSlidingWindow(nums, k) {
+        const res = [];
+        const deque = [];
+        let left = 0;
+
+        for(let right = 0; right < nums.length; right++){
+
+            while(deque.length && nums[deque[deque.length-1]] < nums[right]){
+                deque.pop();
+            }
+
+            deque.push(right);
+
+            if(deque[0] < left){
+                deque.shift();
+            }
+
+            if(right + 1 >= k){
+                res.push(nums[deque[0]]);
+                left++;
+            }
+        }
+        return res;
+    }
+}
